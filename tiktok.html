@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting TikTok…</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f1420; color: #e8ecf4; display: grid; place-items: center; height: 90vh; margin: 0; }
+  div { max-width: 520px; text-align: center; padding: 20px; }
+  a { color: #f5b700; }
+</style>
+</head>
+<body>
+<div>
+  <h2>Connecting TikTok to your dashboard…</h2>
+  <p id="msg">If nothing happens, make sure the dashboard is open on this computer, then <a id="go" href="#">click here</a>.</p>
+</div>
+<script>
+  // TikTok sends the sign-in result here (TikTok only accepts https redirect addresses).
+  // This page passes it on, unchanged, to the dashboard running on this same computer. Nothing is stored or sent anywhere else.
+  var target = "http://localhost:8765/oauth/tiktok" + location.search;
+  document.getElementById("go").href = target;
+  if (location.search) location.replace(target);
+  else document.getElementById("msg").textContent = "This page is only used while connecting a TikTok account in the dashboard.";
+</script>
+</body>
+</html>
